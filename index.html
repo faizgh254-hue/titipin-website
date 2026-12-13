@@ -45,6 +45,18 @@
     .icon{width:52px;height:52px;border-radius:16px;background:#e8f3ff;display:grid;place-items:center;font-size:1.55rem;margin-bottom:15px}
     .feature h3{margin:0 0 8px;color:var(--blue);font-size:1.15rem}
     .feature p{margin:0;color:var(--muted);font-size:.96rem}
+    .pricing{background:linear-gradient(135deg,#f8fbff,#eaf4ff)}
+    .price-card{max-width:760px;margin:0 auto;background:#fff;border:1px solid #d8e8fa;border-radius:28px;padding:clamp(24px,5vw,42px);box-shadow:0 18px 45px #164d8515;text-align:center}
+    .price-card h3{margin:0 0 8px;color:var(--blue);font-size:clamp(1.5rem,3vw,2rem)}
+    .price-intro{margin:0 0 26px;color:var(--muted)}
+    .price-options{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .price-option{padding:22px 16px;border:1px solid #dceafa;border-radius:20px;background:#f8fbff}
+    .price-option.featured{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .price-period{display:block;font-weight:750;font-size:1rem;margin-bottom:8px}
+    .price-amount{display:block;font-weight:950;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;color:var(--blue)}
+    .price-option.featured .price-amount{color:var(--yellow)}
+    .price-note{font-size:.85rem;color:var(--muted);margin:22px 0 0}
+    .price-option.featured .price-period{color:#fff}
     .how{background:#f5f9ff}
     .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .step{background:#fff;border:1px solid #e0ebf8;border-radius:22px;padding:25px}
@@ -79,6 +91,7 @@
     </a>
     <nav class="navlinks" aria-label="Navigasi utama">
       <a href="#keunggulan">Keunggulan</a>
+      <a href="#harga">Daftar Harga</a>
       <a href="#cara-pakai">Cara Pakai</a>
       <a href="#tentang">Tentang</a>
       <a class="btn btn-primary" href="#cara-pakai">Lihat Cara Pakai ↗</a>
@@ -142,6 +155,32 @@
         <article class="feature"><div class="icon">🔐</div><h3>Lebih tenang</h3><p>Konsep penyimpanan yang mengutamakan keamanan barang. Ikuti petunjuk penggunaan saat layanan tersedia.</p></article>
         <article class="feature"><div class="icon">⏱️</div><h3>Praktis digunakan</h3><p>Simpan barang bawaan sementara agar lebih leluasa berpindah kelas atau mengikuti kegiatan kampus.</p></article>
         <article class="feature"><div class="icon">📍</div><h3>Untuk area kampus</h3><p>Dirancang sebagai layanan loker yang bisa ditempatkan di titik kampus yang mudah dijangkau.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="harga">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Harga Terjangkau</h2>
+        <p>Pilih durasi sewa loker TITIPIN sesuai kebutuhanmu.</p>
+      </div>
+      <div class="price-card">
+        <h3>Harga Sewa</h3>
+        <p class="price-intro">Praktis untuk kebutuhan penyimpanan barang selama beraktivitas.</p>
+        <div class="price-options">
+          <article class="price-option">
+            <span class="price-period">Sewa Harian</span>
+            <strong class="price-amount">Rp. 4.000</strong>
+            <span>/hari</span>
+          </article>
+          <article class="price-option featured">
+            <span class="price-period">Sewa Mingguan</span>
+            <strong class="price-amount">Rp. 15.000</strong>
+            <span>/minggu</span>
+          </article>
+        </div>
+        <p class="price-note">Harga sewa sesuai durasi penggunaan loker.</p>
       </div>
     </div>
   </section>
