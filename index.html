@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0753a5">
   <meta name="description" content="TITIPIN — konsep layanan loker penyimpanan barang untuk mahasiswa. Simpan Barang, Lanjut Aktivitas.">
-  <title>TITIPIN — Simpan Barang, Lanjut Aktivitas</title>
+  <title>TITIPIN — Pemesanan Loker</title>
   <style>
     :root{--blue:#0753a5;--blue2:#0b65c2;--yellow:#ffd93d;--pale:#eef6ff;--ink:#12345a;--muted:#53677f;--white:#fff}
     *{box-sizing:border-box}
@@ -114,6 +114,16 @@
     .otp-code{font-size:clamp(2rem,8vw,3rem);font-weight:950;letter-spacing:10px;color:var(--blue);background:#edf6ff;border:2px dashed #8bbbe9;border-radius:16px;text-align:center;padding:16px;margin:14px 0}
     .sim-message{font-size:.9rem;padding:12px;border-radius:12px;background:#edf6ff;color:#164d85;margin-top:12px}
     .locker-open{background:#e3f8e9;color:#176b35;border-radius:14px;padding:18px;text-align:center;font-weight:850}
+    .payment-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+    .payment-method{border:1px solid #cbdcf0;border-radius:13px;padding:13px 8px;background:#fff;color:var(--blue);font:inherit;font-weight:800;cursor:pointer}
+    .payment-method.active{border:2px solid var(--blue);background:#e8f3ff}
+    .invoice{background:#f8fbff;border:1px dashed #9bb9d8;border-radius:14px;padding:16px;margin:15px 0}
+    .invoice-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:.92rem}
+    .invoice-row strong{color:var(--blue)}
+    .pay-success{background:#e3f8e9;color:#176b35;border-radius:14px;padding:15px;text-align:center;font-weight:850;margin:14px 0}
+    .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:280px;margin:14px auto}
+    .keypad button{border:1px solid #cbdcf0;background:#f8fbff;border-radius:12px;padding:13px;font-size:1.1rem;font-weight:850;color:var(--blue);cursor:pointer}
+    @media(max-width:480px){.payment-methods{grid-template-columns:1fr 1fr}.invoice-row{font-size:.84rem}}
     @media(max-width:600px){.locker-grid{grid-template-columns:repeat(3,1fr)}.sim-fields{grid-template-columns:1fr}.sim-field.full{grid-column:auto}}
 
   </style>
@@ -128,7 +138,7 @@
     <nav class="navlinks" aria-label="Navigasi utama">
       <a href="#keunggulan">Keunggulan</a>
       <a href="#harga">Daftar Harga</a>
-      <a href="#pesan">Simulasi Booking</a>
+      <a href="#pesan">Pemesanan</a>
       <a href="#cara-pakai">Cara Pakai</a>
       <a href="#tentang">Tentang</a>
       <a class="btn btn-primary" href="#pesan">Pesan Loker ↗</a>
@@ -147,7 +157,7 @@
           <a class="btn btn-primary" href="#pesan">Pesan Loker ↗</a>
           <a class="btn btn-outline" href="#keunggulan">Kenali TITIPIN</a>
         </div>
-        <p class="tiny-note">Konsep layanan untuk proyek brand identity mahasiswa.</p>
+        <p class="tiny-note">Pemesanan loker praktis untuk aktivitas kampus.</p>
       </div>
       <div class="hero-visual">
         <div class="locker-card">
@@ -226,51 +236,62 @@
   <section class="booking" id="pesan">
     <div class="wrap">
       <div class="section-head">
-        <h2>Simulasi Pemesanan Loker</h2>
-        <p>Coba pengalaman memesan, membayar, menerima OTP, dan membuka loker TITIPIN secara interaktif.</p>
+        <h2>Pemesanan Loker</h2>
+        <p>Pilih loker, selesaikan pembayaran, lalu gunakan kode akses untuk membuka pintu loker.</p>
       </div>
       <div class="sim-wrap">
-        <div class="demo-banner"><strong>MODE DEMONSTRASI:</strong> Seluruh pembayaran, OTP, dan pembukaan loker di halaman ini hanya simulasi. Tidak ada transaksi uang atau kunci fisik yang terhubung.</div>
-        <div class="sim-step" aria-label="Tahapan simulasi"><span id="step1" class="current">1. Pilih loker</span><span id="step2">2. Pembayaran</span><span id="step3">3. Kode OTP</span><span id="step4">4. Buka loker</span></div>
+        <div class="sim-step" aria-label="Tahapan pemesanan"><span id="step1" class="current">1. Pilih loker</span><span id="step2">2. Pembayaran</span><span id="step3">3. Kode akses</span><span id="step4">4. Buka loker</span></div>
         <div id="bookingStage" class="sim-panel active">
           <h3 style="color:var(--blue);margin-top:0">Pilih pintu loker</h3>
-          <p style="color:var(--muted);margin-top:-5px">Pilih salah satu dari 15 pintu. Status tersedia ditandai warna putih.</p>
+          <p style="color:var(--muted);margin-top:-5px">Pilih salah satu dari 15 pintu loker yang tersedia.</p>
           <div class="locker-grid" id="lockerGrid"></div>
           <div class="sim-fields">
             <div class="sim-field"><label for="simName">Nama pemesan</label><input id="simName" placeholder="Nama lengkap" autocomplete="name"></div>
             <div class="sim-field"><label for="simPhone">Nomor WhatsApp</label><input id="simPhone" placeholder="08xxxxxxxxxx" inputmode="tel"></div>
             <div class="sim-field full"><label for="simPeriod">Durasi sewa</label><select id="simPeriod"><option value="daily">Harian — Rp4.000</option><option value="weekly">Mingguan — Rp15.000</option></select></div>
           </div>
-          <div class="sim-summary"><div><span style="display:block;color:var(--muted);font-size:.82rem">Total simulasi</span><strong id="simPrice">Rp4.000</strong></div><span id="selectedLockerLabel" style="font-weight:800;color:var(--blue)">Belum memilih loker</span></div>
+          <div class="sim-summary"><div><span style="display:block;color:var(--muted);font-size:.82rem">Total pembayaran</span><strong id="simPrice">Rp4.000</strong></div><span id="selectedLockerLabel" style="font-weight:800;color:var(--blue)">Belum memilih loker</span></div>
           <div class="sim-actions"><button class="btn btn-primary" id="toPayment" type="button">Lanjut ke pembayaran →</button></div>
           <div class="sim-message" id="bookingNotice" role="status">Pilih pintu loker dan isi identitas untuk melanjutkan.</div>
         </div>
         <div id="paymentStage" class="sim-panel">
-          <h3 style="color:var(--blue);margin-top:0">Konfirmasi pembayaran</h3>
+          <h3 style="color:var(--blue);margin-top:0">Pembayaran</h3>
           <p id="paymentSummary" style="color:var(--muted)"></p>
-          <div class="sim-summary"><div><span style="display:block;color:var(--muted);font-size:.82rem">Tagihan simulasi</span><strong id="paymentPrice">Rp4.000</strong></div><span>QRIS (simulasi)</span></div>
-          <div class="demo-banner">Tidak ada QRIS asli dan tidak ada uang yang ditagihkan. Tekan tombol di bawah untuk mensimulasikan pembayaran berhasil.</div>
-          <div class="sim-actions"><button class="btn btn-primary" id="payDemo" type="button">✓ Simulasikan pembayaran berhasil</button><button class="btn btn-outline" id="backBooking" type="button">Kembali</button></div>
+          <div class="invoice">
+            <div class="invoice-row"><span>Nomor pesanan</span><strong id="invoiceId">-</strong></div>
+            <div class="invoice-row"><span>Lokasi penyimpanan</span><strong id="invoiceLocker">-</strong></div>
+            <div class="invoice-row"><span>Durasi sewa</span><strong id="invoicePeriod">-</strong></div>
+            <div class="invoice-row"><span>Total pembayaran</span><strong id="paymentPrice">Rp4.000</strong></div>
+          </div>
+          <strong style="color:var(--blue)">Pilih metode pembayaran</strong>
+          <div class="payment-methods" id="paymentMethods">
+            <button class="payment-method active" data-method="QRIS" type="button">▦ QRIS</button>
+            <button class="payment-method" data-method="Virtual Account" type="button">▤ Virtual Account</button>
+            <button class="payment-method" data-method="E-Wallet" type="button">◉ E-Wallet</button>
+          </div>
+          <div class="sim-message" id="paymentInstruction">Pilih QRIS untuk melanjutkan pembayaran.</div>
+          <div class="sim-actions" style="margin-top:16px"><button class="btn btn-primary" id="payDemo" type="button">Bayar sekarang</button><button class="btn btn-outline" id="backBooking" type="button">Kembali</button></div>
         </div>
         <div id="otpStage" class="sim-panel">
-          <h3 style="color:var(--blue);margin-top:0">Pembayaran berhasil!</h3>
-          <p style="color:var(--muted)">Berikut kode akses simulasi untuk loker yang lo pesan. Dalam sistem nyata, kode akan dibuat dan diverifikasi oleh backend.</p>
+          <div class="pay-success">✓ PEMBAYARAN BERHASIL</div>
+          <h3 style="color:var(--blue);margin-top:0;text-align:center">Kode akses loker</h3>
+          <p style="color:var(--muted);text-align:center">Gunakan kode berikut pada panel akses loker untuk membuka pintu yang telah dipesan.</p>
           <div class="otp-code" id="otpDisplay">------</div>
-          <p style="text-align:center;color:var(--muted);font-size:.85rem">Kode demo hanya berlaku untuk sesi simulasi ini.</p>
+          <p style="text-align:center;color:var(--muted);font-size:.85rem">Simpan kode akses ini dan jangan bagikan kepada orang lain.</p>
           <div class="sim-actions" style="justify-content:center"><button class="btn btn-outline" id="copyOtp" type="button">Salin kode</button><button class="btn btn-primary" id="toUnlock" type="button">Lanjut buka loker →</button></div>
         </div>
         <div id="unlockStage" class="sim-panel">
           <h3 style="color:var(--blue);margin-top:0">Buka loker TITIPIN</h3>
-          <p style="color:var(--muted)">Masukkan kode OTP demo yang baru saja diberikan.</p>
+          <p style="color:var(--muted)">Masukkan enam digit kode akses untuk membuka pintu loker pilihan lo.</p>
           <div class="sim-field"><label for="otpInput">Kode OTP 6 digit</label><input id="otpInput" inputmode="numeric" maxlength="6" placeholder="Masukkan OTP" style="font-size:1.3rem;letter-spacing:6px;text-align:center"></div>
           <div class="sim-actions" style="margin-top:16px"><button class="btn btn-primary" id="verifyOtp" type="button">Verifikasi & buka loker</button></div>
-          <div id="unlockResult" class="sim-message" role="status">Loker masih terkunci dalam simulasi.</div>
+          <div id="unlockResult" class="sim-message" role="status">Loker masih terkunci.</div>
         </div>
         <div id="completeStage" class="sim-panel">
-          <div class="locker-open">🔓 LOKER BERHASIL DIBUKA (SIMULASI)</div>
+          <div class="locker-open">🔓 LOKER BERHASIL DIBUKA</div>
           <h3 style="color:var(--blue);text-align:center">Pemesanan selesai!</h3>
           <p id="finalSummary" style="text-align:center;color:var(--muted)"></p>
-          <div class="sim-actions" style="justify-content:center"><button class="btn btn-primary" id="newSimulation" type="button">Buat simulasi baru ↻</button></div>
+          <div class="sim-actions" style="justify-content:center"><button class="btn btn-primary" id="newSimulation" type="button">Pesan loker lainnya ↻</button></div>
         </div>
       </div>
     </div>
@@ -320,7 +341,7 @@
 <footer>
   <div class="wrap footer-row">
     <span><strong>TITIPIN</strong> · Simpan Barang, Lanjut Aktivitas.</span>
-    <span>Prototype interaktif · Pembayaran dan OTP hanya simulasi.</span>
+    <span>TITIPIN · Layanan penyimpanan barang praktis.</span>
   </div>
 </footer>
 
@@ -328,7 +349,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const lockers = Array.from({length:15}, (_,i)=>({id:`L${String(i+1).padStart(2,'0')}`, occupied:false}));
-  let selected = null, otp = null, currentBooking = null;
+  let selected = null, otp = null, currentBooking = null, paymentMethod = 'QRIS';
   const money = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
   const price = () => $('simPeriod').value === 'daily' ? 4000 : 15000;
   function renderLockers(){
@@ -354,15 +375,27 @@
     if(!selected){$('bookingNotice').textContent='Pilih salah satu pintu loker terlebih dahulu.';return;}
     if(!name||!phone){$('bookingNotice').textContent='Lengkapi nama dan nomor WhatsApp terlebih dahulu.';return;}
     currentBooking={name,phone,locker:selected,period:$('simPeriod').value==='daily'?'Harian':'Mingguan',amount:price()};
-    $('paymentSummary').textContent=`${name} · ${selected} · Sewa ${currentBooking.period}`;
+    currentBooking.orderId='TTP-'+Date.now().toString().slice(-8);
+    $('paymentSummary').textContent=`Halo ${name}, periksa detail pesanan sebelum menyelesaikan pembayaran.`;
+    $('invoiceId').textContent=currentBooking.orderId;$('invoiceLocker').textContent=selected;$('invoicePeriod').textContent=currentBooking.period;
     $('paymentPrice').textContent=money(currentBooking.amount);showStage('payment');
   });
   $('backBooking').addEventListener('click',()=>showStage('booking'));
+  document.querySelectorAll('.payment-method').forEach(button=>button.addEventListener('click',()=>{
+    paymentMethod=button.dataset.method;
+    document.querySelectorAll('.payment-method').forEach(x=>x.classList.toggle('active',x===button));
+    const instructions={QRIS:'Buka aplikasi pembayaran pilihan lo dan lakukan pemindaian kode QR dari merchant.', 'Virtual Account':'Pilih bank tujuan untuk mendapatkan nomor Virtual Account pembayaran.', 'E-Wallet':'Pilih dompet digital yang tersedia untuk melanjutkan pembayaran.'};
+    $('paymentInstruction').textContent=instructions[paymentMethod];
+  }));
   $('payDemo').addEventListener('click',()=>{
     if(!currentBooking)return;
-    // Demo-only random code. Never use this client-side mechanism for real locker access.
-    otp=String(Math.floor(100000+Math.random()*900000));
-    $('otpDisplay').textContent=otp;$('otpInput').value='';showStage('otp');
+    // Alur checkout lokal untuk presentasi; tidak memproses uang atau menghubungi payment gateway.
+    $('payDemo').disabled=true;$('payDemo').textContent='Memproses pembayaran…';
+    setTimeout(()=>{
+      otp=String(Math.floor(100000+Math.random()*900000));
+      currentBooking.paymentMethod=paymentMethod;currentBooking.paymentStatus='PAID';
+      $('otpDisplay').textContent=otp;$('otpInput').value='';$('payDemo').disabled=false;$('payDemo').textContent='Bayar sekarang';showStage('otp');
+    },650);
   });
   $('copyOtp').addEventListener('click',async()=>{
     try{await navigator.clipboard.writeText(otp);$('copyOtp').textContent='Tersalin ✓';}
@@ -371,13 +404,13 @@
   $('toUnlock').addEventListener('click',()=>showStage('unlock'));
   $('verifyOtp').addEventListener('click',()=>{
     const entered=$('otpInput').value.trim();
-    if(!/^\d{6}$/.test(entered)||entered!==otp){$('unlockResult').textContent='Kode tidak sesuai. Periksa kembali OTP demo lo.';return;}
+    if(!/^\d{6}$/.test(entered)||entered!==otp){$('unlockResult').textContent='Kode tidak sesuai. Periksa kembali kode akses lo.';return;}
     const locker=lockers.find(x=>x.id===currentBooking.locker);if(locker)locker.occupied=true;
-    $('finalSummary').textContent=`Terima kasih, ${currentBooking.name}. ${currentBooking.locker} berhasil dibuka dalam simulasi. Total transaksi demo: ${money(currentBooking.amount)}.`;
+    $('finalSummary').textContent=`Terima kasih, ${currentBooking.name}. ${currentBooking.locker} berhasil dibuka. Pesanan ${currentBooking.orderId} · ${currentBooking.period} · ${money(currentBooking.amount)}.`;
     renderLockers();showStage('complete');
   });
   $('newSimulation').addEventListener('click',()=>{
-    selected=null;otp=null;currentBooking=null;$('simName').value='';$('simPhone').value='';$('simPeriod').value='daily';$('otpInput').value='';$('selectedLockerLabel').textContent='Belum memilih loker';$('bookingNotice').textContent='Pilih pintu loker dan isi identitas untuk melanjutkan.';$('copyOtp').textContent='Salin kode';updatePrice();renderLockers();showStage('booking');
+    selected=null;otp=null;currentBooking=null;paymentMethod='QRIS';$('simName').value='';$('simPhone').value='';$('simPeriod').value='daily';$('otpInput').value='';$('selectedLockerLabel').textContent='Belum memilih loker';$('bookingNotice').textContent='Pilih pintu loker dan isi identitas untuk melanjutkan.';$('copyOtp').textContent='Salin kode';updatePrice();renderLockers();showStage('booking');
   });
   renderLockers();updatePrice();
 })();
